@@ -38,6 +38,8 @@ source bootstrap.sh
 
 Open and quit each editor you want to configure so it creates its settings directory. `config.sh` replaces `settings.json` for supported editors and skips missing directories. The editor settings use Monaspace Neon, installed by `brew.sh`. Both copy scripts prompt before overwriting files.
 
+For Claude Code, `config.sh` disables commit and pull request attribution, including session links. It updates only the `attribution` section of `~/.claude/settings.json` and respects `CLAUDE_CONFIG_DIR` if set.
+
 For iTerm2, `config.sh` uses Node.js from `brew.sh` to combine `.config/Ayu Mirage.itermcolors` with the Menlo 14 profile in `.config/iterm2/`. Rerun it after editing either file. To use Ayu Mirage for new sessions, select it in iTerm2 → Settings → Profiles and choose Other Actions → Set as Default.
 
 ```zsh

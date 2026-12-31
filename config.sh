@@ -2,6 +2,8 @@
 
 () {
     local settings="$1/.config/vscode/settings.json"
+    local claude="$1/.config/claude/settings.json"
+    local claude_dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
     local profile="$1/.config/iterm2/Ayu Mirage.json"
     local colors="$1/.config/Ayu Mirage.itermcolors"
     local profiles="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
@@ -9,9 +11,18 @@
     local editor dest
 
     if [[ $1 != --force && $1 != -f ]]; then
-        read -q "?Overwrite the iTerm2 Ayu Mirage profile and Grok Build and VS Code settings? (y/n) " || { echo; return 0; }
+        read -q "?Update Claude Code attribution and overwrite the iTerm2 profile and Grok Build and VS Code settings? (y/n) " || { echo; return 0; }
         echo
     fi
+
+    mkdir -p "$claude_dir" || return 1
+    node - "$claude" "$claude_dir/settings.json" <<'NODE' || return 1
+const { existsSync, readFileSync, writeFileSync } = require('node:fs')
+const [source, output] = process.argv.slice(2)
+const settings = existsSync(output) ? JSON.parse(readFileSync(output, 'utf8')) : {}
+settings.attribution = JSON.parse(readFileSync(source, 'utf8')).attribution
+writeFileSync(output, JSON.stringify(settings, null, 2) + '\n')
+NODE
 
     if [[ -d /Applications/iTerm.app || -d $profiles ]]; then
         mkdir -p "$profiles" || return 1

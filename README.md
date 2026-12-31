@@ -50,6 +50,13 @@ source config.sh
 
 Review `.macos` before running `zsh .macos`. It changes system preferences, including the computer name and time zone (Europe/Belgrade), and quits System Settings. Log out and back in for changes to take effect. You can also import the color scheme in `.config` manually if your terminal supports `.itermcolors` files.
 
+### Optional agent and model exclusions
+
+Run `./exclusions.sh` to check Time Machine status for caches and agent data. Both exclusion modes include `~/.cache/huggingface`, `~/.ollama/models` (or `$OLLAMA_MODELS` if set) and `~/.cache/mlx`. Missing folders and symlinks are skipped.
+
+- `./exclusions.sh --time-machine` asks before excluding each included folder. **This can leave settings, sessions and other local work out of future backups.** The exclusion follows the folder if moved. To undo one you added, run `tmutil removeexclusion "$HOME/.codex"` with the appropriate path.
+- `./exclusions.sh --spotlight` opens Spotlight settings and lists paths to add manually under [Search Privacy](https://support.apple.com/guide/mac-help/mchl1bb43b84/mac).
+
 ## Updating
 
 To refresh the dotfiles and editor settings without confirmation, run both commands from the repository.

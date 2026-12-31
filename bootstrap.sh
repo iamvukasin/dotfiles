@@ -21,6 +21,7 @@ rsync --exclude ".config/claude/" \
     --exclude "bootstrap.sh" \
     --exclude "brew.sh" \
     --exclude "config.sh" \
+    --exclude "exclusions.sh" \
     --exclude "install.sh" \
     --exclude "mas.sh" \
     --exclude "README.md" \

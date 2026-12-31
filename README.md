@@ -36,7 +36,9 @@ source mas.sh
 source bootstrap.sh
 ```
 
-Open and quit each editor you want to configure so it creates its settings directory. `config.sh` replaces `settings.json` for supported editors and skips missing directories. Both copy scripts prompt before overwriting files.
+Open and quit each editor you want to configure so it creates its settings directory. `config.sh` replaces `settings.json` for supported editors and skips missing directories. The editor settings use Monaspace Neon, installed by `brew.sh`. Both copy scripts prompt before overwriting files.
+
+For iTerm2, `config.sh` uses Node.js from `brew.sh` to combine `.config/Ayu Mirage.itermcolors` with the Menlo 14 profile in `.config/iterm2/`. Rerun it after editing either file. To use Ayu Mirage for new sessions, select it in iTerm2 → Settings → Profiles and choose Other Actions → Set as Default.
 
 ```zsh
 source config.sh

@@ -1,0 +1,33 @@
+{
+  "Profiles": [
+    {
+      "Name": "Ayu Mirage",
+      "Guid": "79F096BE-65AB-4EEA-AF9F-9125680CF343",
+      "Normal Font": "Menlo-Regular 14",
+      "ASCII Anti Aliased": true,
+      "ASCII Ligatures": false,
+      "Use Non-ASCII Font": false,
+      "Horizontal Spacing": 1.0,
+      "Vertical Spacing": 1.08,
+      "Use Bold Font": true,
+      "Use Bright Bold": true,
+      "Use Italic Font": true,
+      "Cursor Type": 2,
+      "Blinking Cursor": false,
+      "Smart Cursor Color": false,
+      "Transparency": 0.0,
+      "Blur": false,
+      "Columns": 80,
+      "Rows": 25,
+      "Scrollback Lines": 1000,
+      "Unlimited Scrollback": false,
+      "Option Key Sends": 2,
+      "Right Option Key Sends": 2,
+      "Visual Bell": true,
+      "Silence Bell": false,
+      "Terminal Type": "xterm-256color",
+      "Custom Command": "No",
+      "Custom Directory": "No"
+    }
+  ]
+}

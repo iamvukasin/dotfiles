@@ -63,6 +63,7 @@ brew install --cask craft
 brew install --cask discord
 brew install --cask dropbox
 brew install --cask flux-app
+brew install --cask font-monaspace
 brew install --cask gpg-suite
 brew install --cask grok-build-app
 brew install --cask homerow

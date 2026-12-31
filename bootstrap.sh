@@ -9,7 +9,8 @@ if [[ $1 != --force && $1 != -f ]]; then
     echo
 fi
 
-rsync --exclude ".config/vscode/" \
+rsync --exclude ".config/iterm2/" \
+    --exclude ".config/vscode/" \
     --exclude ".config/*.itermcolors" \
     --exclude ".git/" \
     --exclude "assets/" \

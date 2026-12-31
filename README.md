@@ -44,7 +44,7 @@ source config.sh
 
 ### Optional macOS preferences
 
-Review `.macos` before running `zsh .macos`. It changes system preferences, including the computer name and time zone (Europe/Belgrade), and restarts several apps. Some changes require logging out or restarting. You can also import the color scheme in `.config` manually if your terminal supports `.itermcolors` files.
+Review `.macos` before running `zsh .macos`. It changes system preferences, including the computer name and time zone (Europe/Belgrade), and quits System Settings. Log out and back in for changes to take effect. You can also import the color scheme in `.config` manually if your terminal supports `.itermcolors` files.
 
 ## Updating
 

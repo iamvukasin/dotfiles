@@ -4,6 +4,57 @@
     <img src="assets/screenshot.png?raw=true" alt="Screenshot" />
 </p>
 
+Personal macOS dotfiles and setup scripts. Review the scripts before running them, especially if you already have shell or editor settings you want to keep.
+
+## Setup
+
+Use Zsh on macOS with an administrator account. If Git isn't available, run `xcode-select --install` and wait for the Command Line Tools installation to finish.
+
+```zsh
+git clone https://github.com/iamvukasin/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+```
+
+Run these commands one at a time in the same shell. The scripts install development tools and desktop apps, upgrade existing packages, and configure the shell and background services. Review the scripts for the current package lists.
+
+```zsh
+source install.sh
+source brew.sh
+```
+
+For Mac App Store apps, sign in to the App Store first. The apps must already be associated with your account.
+
+```zsh
+source mas.sh
+```
+
+### Apply settings
+
+`bootstrap.sh` pulls from `origin/master`, copies dotfiles into your home directory, and reloads `.zshrc`. Keep machine-specific shell settings in `~/.extra`, which the sync skips.
+
+```zsh
+source bootstrap.sh
+```
+
+Open and quit each editor you want to configure so it creates its settings directory. `config.sh` replaces `settings.json` for supported editors and skips missing directories. Both copy scripts prompt before overwriting files.
+
+```zsh
+source config.sh
+```
+
+### Optional macOS preferences
+
+Review `.macos` before running `zsh .macos`. It changes system preferences, including the computer name and time zone (Europe/Belgrade), and restarts several apps. Some changes require logging out or restarting. You can also import the color scheme in `.config` manually if your terminal supports `.itermcolors` files.
+
+## Updating
+
+To refresh the dotfiles and editor settings without confirmation, run both commands from the repository.
+
+```zsh
+cd ~/dotfiles
+source bootstrap.sh --force && source config.sh --force
+```
+
 ## Thanks to
 
 * [Mathias Bynens](https://mathiasbynens.be/) and his [dotfiles repository](https://github.com/mathiasbynens/dotfiles)

@@ -1,5 +1,11 @@
-# Brew
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+#!/usr/bin/env zsh
+
+source "${0:A:h}/.path"
+if ! command -v brew >/dev/null; then
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || return 1
+    source "${0:A:h}/.path"
+    command -v brew >/dev/null || return 1
+fi
 
 # Bun
 curl -fsSL https://bun.sh/install | bash
@@ -15,3 +21,6 @@ curl -L https://foundry.paradigm.xyz | bash
 
 # uv
 curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Claude Code
+curl -fsSL https://claude.ai/install.sh | bash

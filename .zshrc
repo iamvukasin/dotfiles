@@ -19,13 +19,10 @@ for file in ~/.{path,aliases,functions,extra}; do
 done;
 unset file;
 
-source $ZSH/oh-my-zsh.sh
+[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 # Set up Starship
-eval "$(starship init zsh)"
-
-# Set up z
-source /opt/homebrew/etc/profile.d/z.sh
+(( $+commands[starship] )) && eval "$(starship init zsh)"
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"

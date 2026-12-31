@@ -1,1 +1,11 @@
-export PATH="/usr/local/bin:$PATH"
+# Prefer the native Homebrew installation on Apple Silicon.
+typeset -U path PATH
+path=(/usr/local/bin $path)
+if [[ -x /opt/homebrew/bin/brew && ( $MACHTYPE == arm64* || ! -x /usr/local/bin/brew ) ]]; then
+    path=(/opt/homebrew/bin $path)
+fi
+if (( $+commands[brew] )) && [[ -z $HOMEBREW_PREFIX ]]; then
+    eval "$(brew shellenv zsh)"
+fi
+
+path=("$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/.foundry/bin" $path)
